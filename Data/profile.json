@@ -1,0 +1,181 @@
+{
+  "name": "Bulela Mbanyana",
+  "role": "Software development graduate",
+  "location": "Johannesburg, South Africa",
+  "intro": "I recently graduated with a Diploma in Software Development from The IIE's Rosebank College. I build Android apps in Kotlin and web apps in C# and PHP, and I ship them with automated build and deployment pipelines. I'm looking for a graduate programme or internship where I can keep learning and contribute from day one.",
+  "email": "bulelachris@gmail.com",
+  "phone": "060 803 4173",
+  "github": "https://github.com/Bulela25",
+  "linkedin": "https://www.linkedin.com/in/bulela-mbanyana-9304a32b2",
+  "cvFile": "/files/Bulela-Mbanyana-CV.pdf",
+  "pipelines": [
+    {
+      "project": "FitHub",
+      "detail": "Automated build on every push",
+      "tool": "GitHub Actions"
+    },
+    {
+      "project": "Gift of the Givers",
+      "detail": "Build and deploy to Azure",
+      "tool": "Azure DevOps"
+    },
+    {
+      "project": "Giant Auto Upholstery",
+      "detail": "Automated build on every commit",
+      "tool": "GitHub Actions"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Project Manager & Developer",
+      "organisation": "Work-Integrated Learning project, The IIE's Rosebank College",
+      "client": "Giant Auto Upholstery & Sofa Repair",
+      "period": "2026",
+      "summary": "Led Team NOVA-TECH, three students, to build a booking system for a real upholstery repair business.",
+      "points": [
+        "Built the PHP and MySQL website: services and prices, online booking, booking tracking, login and a customer dashboard",
+        "Coordinated the Kotlin Android app that shares the website's database",
+        "Ran the backlog and sprints in Azure DevOps and set up a GitHub Actions pipeline",
+        "Delivered the finished system and documentation to the client"
+      ],
+      "stack": [
+        "PHP",
+        "MySQL",
+        "Kotlin",
+        "Azure DevOps",
+        "GitHub Actions"
+      ],
+      "link": "https://github.com/Bulela25/giant"
+    }
+  ],
+  "projects": [
+    {
+      "name": "FitHub",
+      "tagline": "An Android fitness tracker that keeps working offline",
+      "points": [
+        "Step counter and live GPS tracking for runs, walks and rides, with points, streaks, weather and workout history",
+        "Email or Google sign-in through Firebase, with salted PBKDF2 password hashes for offline login",
+        "Saves workouts to SQLite first, then syncs them to Cloud Firestore with WorkManager once the phone is back online",
+        "Exercise library from the wger REST API, push notifications, and English, isiZulu and Afrikaans"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Firebase",
+        "SQLite",
+        "Retrofit"
+      ],
+      "link": "https://github.com/Bulela25/fithub"
+    },
+    {
+      "name": "Gift of the Givers",
+      "tagline": "A donation and volunteer platform for a disaster relief foundation",
+      "points": [
+        "Registration and login, donations with tax certificates, volunteer sign-up, and an employee dashboard for volunteers and project updates",
+        "C# Azure Function handles donation requests on Azure SQL, using managed identity so no database password is stored"
+      ],
+      "stack": [
+        "C#",
+        "ASP.NET Core Razor Pages",
+        "Azure Functions",
+        "Azure SQL"
+      ],
+      "link": "https://github.com/Bulela25/GiftOfTheGivers-POE"
+    },
+    {
+      "name": "Pastimes",
+      "tagline": "An online store for second-hand clothing",
+      "points": [
+        "Shoppers browse items, add them to a cart, place orders and follow them in My Orders",
+        "Sellers list clothes with photos, size, brand, condition and price",
+        "Admins approve new users, manage listings and orders, and message users",
+        "MySQL database with users, admins, clothes, cart and orders tables"
+      ],
+      "stack": [
+        "PHP",
+        "MySQL",
+        "HTML",
+        "CSS"
+      ],
+      "link": "https://github.com/Bulela25/pasttimes"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "Java",
+        "C#",
+        "Kotlin",
+        "PHP",
+        "SQL"
+      ]
+    },
+    {
+      "group": "Mobile",
+      "items": [
+        "Android",
+        "Jetpack Compose",
+        "Firebase",
+        "Retrofit",
+        "WorkManager"
+      ]
+    },
+    {
+      "group": "Web",
+      "items": [
+        "ASP.NET Core Razor Pages",
+        ".NET",
+        "Azure Functions",
+        "PHP"
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        "SQL Server",
+        "Azure SQL",
+        "MySQL",
+        "SQLite",
+        "Cloud Firestore"
+      ]
+    },
+    {
+      "group": "DevOps",
+      "items": [
+        "Azure DevOps",
+        "GitHub Actions",
+        "Git",
+        "Azure App Service"
+      ]
+    },
+    {
+      "group": "Ways of working",
+      "items": [
+        "SDLC",
+        "Agile and Scrum",
+        "System design (UML)",
+        "Software quality testing",
+        "Project management"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "qualification": "Diploma in Software Development",
+      "school": "The IIE's Rosebank College, Braamfontein",
+      "period": "2024 – 2026",
+      "note": "Programming, mobile app development, database development, system design, software quality testing, project management and work-integrated learning"
+    },
+    {
+      "qualification": "National Senior Certificate",
+      "school": "Sandown High School",
+      "period": "2021",
+      "note": ""
+    }
+  ],
+  "languages": [
+    "English",
+    "isiXhosa"
+  ]
+}

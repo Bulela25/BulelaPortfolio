@@ -1,0 +1,14 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<div class="wrap inbox">
+    <h1>This page didn't load</h1>
+    <p>Something went wrong on the server. Go back to the <a href="/">home page</a> and try again.</p>
+    @if (!string.IsNullOrEmpty(Model.RequestId))
+    {
+        <p class="meta">Request ID: @Model.RequestId</p>
+    }
+</div>

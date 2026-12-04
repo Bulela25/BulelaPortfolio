@@ -1,0 +1,56 @@
+@inject ProfileService Profiles
+@{
+    var p = Profiles.Get();
+    var title = ViewData["Title"] as string;
+    var pageTitle = string.IsNullOrEmpty(title) ? $"{p.Name}, {p.Role.ToLowerInvariant()}" : $"{title} | {p.Name}";
+    var isHome = ViewContext.RouteData.Values["page"] as string == "/Index";
+    var anchor = isHome ? "" : "/";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@pageTitle</title>
+    <meta name="description" content="@p.Intro" />
+    <meta property="og:title" content="@p.Name, @p.Role.ToLowerInvariant()" />
+    <meta property="og:description" content="@p.Intro" />
+    <meta name="theme-color" content="#16202a" />
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="/">@p.FirstName <span>@p.Surname</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="nav" id="site-nav" aria-label="Main">
+                <a href="@(anchor)#work">Experience</a>
+                <a href="@(anchor)#projects">Projects</a>
+                <a href="@(anchor)#skills">Skills</a>
+                <a href="@(anchor)#contact">Contact</a>
+                <a class="btn btn-primary btn-small" href="@p.CvFile" download>Download CV</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>&copy; @DateTime.Now.Year @p.Name. Built with ASP.NET Core Razor Pages.</p>
+            <p><a href="@p.Github">GitHub</a> &nbsp; <a href="@p.Linkedin">LinkedIn</a> &nbsp; <a href="mailto:@p.Email">Email</a></p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

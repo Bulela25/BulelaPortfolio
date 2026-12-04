@@ -1,0 +1,200 @@
+@page
+@model IndexModel
+@{
+    var p = Model.Profile;
+}
+
+<section class="hero wrap" aria-labelledby="hero-name">
+    <div>
+        <p class="hero-role">@p.Role in @p.Location</p>
+        <h1 id="hero-name">@p.FirstName <span class="surname">@p.Surname</span></h1>
+        <p class="hero-intro">@p.Intro</p>
+        <div class="actions">
+            <a class="btn btn-primary" href="#projects">See my projects</a>
+            <a class="btn btn-outline" href="@p.CvFile" download>Download CV</a>
+            <a class="text-link" href="@p.Github">GitHub</a>
+        </div>
+    </div>
+
+    <aside class="pipeline" aria-labelledby="pipeline-title">
+        <h2 id="pipeline-title">Every project ships through a pipeline</h2>
+        <p>Automated builds and deployments on the projects below.</p>
+        <ol class="runs">
+            @foreach (var run in p.Pipelines)
+            {
+                <li class="run">
+                    <span class="run-status" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </span>
+                    <span class="run-name">@run.Project <span class="sr-only">passed</span></span>
+                    <span class="run-detail">@run.Detail with <span class="run-tool">@run.Tool</span></span>
+                </li>
+            }
+            <li class="run is-running">
+                <span class="run-status" aria-hidden="true"></span>
+                <span class="run-name">Next: my first developer role</span>
+                <span class="run-detail">Open to graduate programmes and internships</span>
+            </li>
+        </ol>
+    </aside>
+</section>
+
+<section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="work-title">Experience</h2>
+            <p>Real client work from my final year of study, where I managed the project as well as writing code.</p>
+        </div>
+
+        @foreach (var job in p.Experience)
+        {
+            <article class="feature">
+                <div>
+                    <h3>@job.Title</h3>
+                    <p class="meta">@job.Organisation</p>
+                    <p class="meta">@job.Period</p>
+                    <p class="client">Client <span>@job.Client</span></p>
+                </div>
+                <div>
+                    <p class="summary">@job.Summary</p>
+                    <ul class="points">
+                        @foreach (var point in job.Points)
+                        {
+                            <li>@point</li>
+                        }
+                    </ul>
+                    <ul class="stack" aria-label="Technologies used">
+                        @foreach (var tech in job.Stack)
+                        {
+                            <li>@tech</li>
+                        }
+                    </ul>
+                    @if (!string.IsNullOrEmpty(job.Link))
+                    {
+                        <p class="feature-link"><a class="repo-link" href="@job.Link">View the website code on GitHub</a></p>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="projects-title">Projects</h2>
+            <p>Three apps I built during my diploma, each with its code on GitHub.</p>
+        </div>
+
+        @foreach (var project in p.Projects)
+        {
+            <article class="project">
+                <div>
+                    <h3>@project.Name</h3>
+                    <p class="tagline">@project.Tagline</p>
+                    <a class="repo-link" href="@project.Link">View the code on GitHub</a>
+                </div>
+                <div>
+                    <ul class="points">
+                        @foreach (var point in project.Points)
+                        {
+                            <li>@point</li>
+                        }
+                    </ul>
+                    <ul class="stack" aria-label="Technologies used">
+                        @foreach (var tech in project.Stack)
+                        {
+                            <li>@tech</li>
+                        }
+                    </ul>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="skills-title">Skills</h2>
+            <p>The languages, tools and practices I've used in the projects above.</p>
+        </div>
+        <dl class="skills">
+            @foreach (var group in p.Skills)
+            {
+                <div>
+                    <dt>@group.Group</dt>
+                    <dd>@(string.Join(", ", group.Items))</dd>
+                </div>
+            }
+        </dl>
+    </div>
+</section>
+
+<section class="section" id="education" aria-labelledby="education-title">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="education-title">Education</h2>
+        </div>
+        <ul class="education">
+            @foreach (var item in p.Education)
+            {
+                <li>
+                    <span class="period">@item.Period</span>
+                    <div>
+                        <h3>@item.Qualification</h3>
+                        <p>@item.School</p>
+                        @if (!string.IsNullOrEmpty(item.Note))
+                        {
+                            <p>@item.Note</p>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+        <p class="languages"><strong>Languages:</strong> @(string.Join(" and ", p.Languages))</p>
+    </div>
+</section>
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+        <div>
+            <h2 id="contact-title">Get in touch</h2>
+            <p class="contact-intro">I'm a recent graduate ready to start. If you have a graduate programme, internship or junior role, or want to talk about one of my projects, send me a message. I'm based in Johannesburg and open to roles across South Africa, including remote work. I usually reply within a day.</p>
+            <ul class="direct">
+                <li><span>Email</span><a href="mailto:@p.Email">@p.Email</a></li>
+                <li><span>Phone</span><a href="tel:@(p.Phone.Replace(" ", ""))">@p.Phone</a></li>
+                <li><span>LinkedIn</span><a href="@p.Linkedin">Bulela Mbanyana</a></li>
+            </ul>
+        </div>
+
+        <form class="form" method="post" action="/#contact" asp-antiforgery="true" novalidate>
+            @if (!string.IsNullOrEmpty(Model.Sent))
+            {
+                <p class="notice notice-ok" role="status">@Model.Sent</p>
+            }
+            <div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+            <div class="field">
+                <label asp-for="Input.Name">Your name</label>
+                <input asp-for="Input.Name" autocomplete="name" />
+                <span asp-validation-for="Input.Name" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Input.Email">Your email</label>
+                <input asp-for="Input.Email" type="email" autocomplete="email" />
+                <span asp-validation-for="Input.Email" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Input.Message">Message</label>
+                <textarea asp-for="Input.Message"></textarea>
+                <span asp-validation-for="Input.Message" class="field-error"></span>
+            </div>
+            <div class="hp" aria-hidden="true">
+                <label asp-for="Input.Website">Leave this empty</label>
+                <input asp-for="Input.Website" tabindex="-1" autocomplete="off" />
+            </div>
+            <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+    </div>
+</section>

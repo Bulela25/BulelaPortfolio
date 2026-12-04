@@ -1,0 +1,47 @@
+@page
+@model InboxModel
+@{
+    ViewData["Title"] = "Inbox";
+}
+<meta name="robots" content="noindex" />
+
+<div class="wrap inbox">
+    <h1>Messages</h1>
+
+    @if (!Model.IsConfigured)
+    {
+        <p>The inbox is switched off. Set an <code>Inbox:Password</code> in your app settings, or an <code>Inbox__Password</code> environment variable on your host, then reload this page.</p>
+    }
+    else if (!Model.Unlocked)
+    {
+        <form class="form" method="post">
+            @if (Model.Error is not null)
+            {
+                <p class="field-error" role="alert">@Model.Error</p>
+            }
+            <div class="field">
+                <label asp-for="Password">Inbox password</label>
+                <input asp-for="Password" type="password" autocomplete="current-password" />
+            </div>
+            <button class="btn btn-primary" type="submit">Open inbox</button>
+        </form>
+    }
+    else if (Model.Messages.Count == 0)
+    {
+        <p>No messages yet. When someone uses the contact form, their message appears here.</p>
+    }
+    else
+    {
+        <p>@(Model.Messages.Count == 1 ? "1 message" : $"{Model.Messages.Count} messages"), newest first.</p>
+        @foreach (var m in Model.Messages)
+        {
+            <article class="message">
+                <header>
+                    <strong>@m.Name &lt;<a href="mailto:@m.Email">@m.Email</a>&gt;</strong>
+                    <time datetime="@(m.SentAtUtc.ToString("o"))">@(m.SentAtUtc.AddHours(2).ToString("d MMM yyyy, HH:mm")) SAST</time>
+                </header>
+                <p>@m.Message</p>
+            </article>
+        }
+    }
+</div>
